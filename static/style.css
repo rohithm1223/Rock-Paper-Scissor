@@ -1,0 +1,94 @@
+body {
+    background: linear-gradient(120deg, #232526 0%, #414345 100%);
+    color: #fff;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+}
+.half {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(51, 51, 51, 0.95);
+    padding: 40px 0;
+    box-shadow: 0 0 40px #0008 inset;
+}
+.user-half {
+    border-right: 2px solid #444;
+}
+.computer-half {
+    border-left: 2px solid #444;
+}
+.buttons button {
+    background: linear-gradient(135deg, #00bcd4 0%, #2196f3 100%);
+    color: #fff;
+    border: none;
+    padding: 30px 40px;
+    margin: 20px;
+    font-size: 48px;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px #0005;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+.buttons button:hover, .buttons button:focus {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    transform: scale(1.12);
+    box-shadow: 0 8px 32px #00bcd4aa;
+}
+.buttons button:active {
+    background: linear-gradient(135deg, #ff512f 0%, #dd2476 100%);
+}
+.choice {
+    font-size: 70px;
+    margin: 30px 0;
+    text-shadow: 0 2px 8px #0008;
+}
+.result {
+    font-size: 32px;
+    margin-top: 20px;
+    font-weight: bold;
+    text-shadow: 0 2px 8px #0008;
+    letter-spacing: 1px;
+}
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px #0008;
+}
+@media (max-width: 700px) {
+    .container {
+        flex-direction: column;
+        height: auto;
+        width: 100vw;
+    }
+    .half {
+        border: none;
+        padding: 20px 0;
+    }
+    .buttons button {
+        font-size: 36px;
+        padding: 20px 24px;
+        margin: 12px;
+    }
+    .choice {
+        font-size: 48px;
+    }
+    .result {
+        font-size: 22px;
+    }
+}

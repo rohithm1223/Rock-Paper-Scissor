@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="half user-half">
+            <h2>You</h2>
+            <div class="buttons">
+                <button onclick="play('rock')">🪨</button>
+                <button onclick="play('paper')">📄</button>
+                <button onclick="play('scissors')">✂️</button>
+            </div>
+        </div>
+        <div class="half computer-half">
+            <h2>Computer</h2>
+            <div id="computer-choice" class="choice"></div>
+            <div id="result" class="result"></div>
+        </div>
+    </div>
+    <script>
+        function play(choice) {
+            fetch('/play', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ choice })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('computer-choice').innerText = `${data.computer_emoji}`;
+                document.getElementById('result').innerText = `${data.result}`;
+            });
+        }
+    </script>
+</body>
+</html>
